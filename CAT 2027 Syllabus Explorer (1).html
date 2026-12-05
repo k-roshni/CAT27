@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CAT 2027 Syllabus Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f4fb;--surface:#fff;--ink:#101a3a;--muted:#55607f;--line:#d9dff0;--varc:#d6452b;--lrdi:#0b8f80;--quant:#5a3dd1;--tint:.1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1226;--surface:#1f2849;--ink:#eef1ff;--muted:#a3accb;--line:#2c3558;--varc:#ff7a5f;--lrdi:#3fd0bd;--quant:#9a85ff;--tint:.18;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1226;--surface:#1f2849;--ink:#eef1ff;--muted:#a3accb;--line:#2c3558;--varc:#ff7a5f;--lrdi:#3fd0bd;--quant:#9a85ff;--tint:.18;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.hero{padding:44px 0 26px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:radial-gradient(60% 130% at 12% 0%,rgba(255,122,95,.22),transparent 70%),radial-gradient(60% 130% at 92% 0%,rgba(154,133,255,.24),transparent 70%)}}
+:root[data-theme="dark"] .hero{background:radial-gradient(60% 130% at 12% 0%,rgba(255,122,95,.22),transparent 70%),radial-gradient(60% 130% at 92% 0%,rgba(154,133,255,.24),transparent 70%)}
+.hero h1{font-size:clamp(2.2rem,6vw,3.9rem);font-weight:800;letter-spacing:-.02em}
+.hero p{max-width:60ch;color:var(--muted);margin:12px 0 22px;font-size:1.05rem}
+.stats{display:flex;flex-wrap:wrap;gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:130px}
+.stat b{display:block;font:800 1.7rem 'Bricolage Grotesque',sans-serif}
+.stat span{color:var(--muted);font-size:.88rem}
+.prog{margin-top:18px;background:var(--line);height:10px;border-radius:99px;overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--varc),var(--lrdi),var(--quant));transition:width .4s}
+.progtxt{font-size:.9rem;color:var(--muted);margin-top:6px}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto}
+nav button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:99px;font:600 .95rem Figtree,sans-serif;cursor:pointer}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,summary:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid var(--quant);outline-offset:2px}
+.search{margin:18px 0 4px}
+.search input{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.panel{padding:22px 0 60px}
+.panel h2{font-size:clamp(1.7rem,4vw,2.4rem)}
+.sub{color:var(--muted);font-size:1.1rem;margin:4px 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:500}
+.lead{max-width:68ch;margin:0 0 20px}
+.sec{--c:var(--varc)}
+.card{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;margin:0 0 14px;overflow:hidden}
+.card summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.card summary::-webkit-details-marker{display:none}
+.card h3{font-size:1.25rem}
+.card .hint{color:var(--muted);font-size:.9rem;margin-top:2px}
+.badge{flex:none;font-size:.82rem;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) calc(var(--tint)*100%),transparent);color:var(--c)}
+.body{padding:0 18px 18px}
+.body p{margin:0 0 12px;max-width:68ch}
+ul.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;gap:8px;align-items:center;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:.93rem;user-select:none}
+.chip::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--c)}
+.chip.done{background:color-mix(in srgb,var(--c) 16%,transparent);border-color:var(--c);text-decoration:line-through;text-decoration-color:var(--c)}
+.chip.done::before{background:var(--c)}
+.chip.dim{opacity:.22}
+.tip{margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--c) calc(var(--tint)*100%),transparent);max-width:68ch}
+.tablewrap{overflow-x:auto;margin:10px 0 24px}
+table{border-collapse:collapse;width:100%;min-width:480px;background:var(--surface);border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-family:'Bricolage Grotesque',sans-serif}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row .stat{flex:1}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0}
+.bar em{font-style:normal;width:200px;font-size:.92rem}
+.bar i{display:block;height:12px;border-radius:99px;background:var(--quant)}
+.bar span{font-size:.88rem;color:var(--muted)}
+.card summary{flex-wrap:wrap}.rdy{font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:99px;background:var(--c);color:var(--bg)}.rdy.off{background:none;color:var(--muted);font-weight:400}.tr{min-width:340px}.tr td:nth-child(n+2),.tr th:nth-child(n+2){text-align:center}.tr tr.dim{opacity:.22}
+.chk{display:inline-block;width:26px;height:26px;border-radius:8px;border:2px solid var(--c);cursor:pointer;vertical-align:middle;line-height:22px;font-weight:700;color:var(--bg)}
+.chk.on{background:var(--c)}.chk.on::after{content:"✓"}
+.bl{margin:0 0 12px;padding-left:20px;max-width:68ch}.bl li{margin:6px 0}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.lg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.cc{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--tc);border-radius:14px;padding:14px 16px}
+.cc h4{font:700 1.05rem 'Bricolage Grotesque',sans-serif;margin:0 0 4px}.cc p{margin:0;font-size:.93rem;color:var(--muted)}
+.tg{display:inline-flex;gap:6px;align-items:center;font:700 .76rem 'Bricolage Grotesque',sans-serif;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--tc) 16%,transparent);color:var(--tc);text-transform:uppercase;letter-spacing:.05em}.cc .tg{margin-bottom:8px}
+.t-up{--tc:var(--lrdi)}.t-gone{--tc:var(--varc)}.t-same{--tc:var(--muted)}.t-shift{--tc:var(--quant)}.t-down{--tc:#b9770e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .t-down{--tc:#f0b429}}:root[data-theme="dark"] .t-down{--tc:#f0b429}
+footer{padding:26px 0 40px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+@media(max-width:560px){.bar em{width:120px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>CAT 2027 Syllabus Explorer</h1>
+<p>Everything CAT is expected to test across VARC, LRDI and Quant. No official CAT 2027 notification is out yet, so this follows the recent pattern. Open a card, tick topics as you finish them, and watch your coverage grow.</p>
+<div class="stats">
+<div class="stat"><b id="days">–</b><span>days to the exam (expected, 28 Nov 2027)</span></div>
+<div class="stat"><b>68</b><span>questions in 120 minutes</span></div>
+<div class="stat"><b>204</b><span>total marks</span></div>
+</div>
+<div class="prog"><i id="allbar"></i></div>
+<div class="progtxt" id="alltxt"></div>
+</div></header>
+
+<nav><div class="wrap" role="tablist" id="tabs"></div></nav>
+<main class="wrap">
+<div class="search"><input id="q" type="search" placeholder="Search topics, e.g. probability, para jumbles, graphs" aria-label="Search topics"></div>
+<section class="panel" id="panel"></section>
+<footer>Topics come from the Cracku CAT syllabus PDF, which IIMs have not officially changed for 2027. Dates are projections until the official CAT notification. The exam pattern is expected, not confirmed. Your ticks are saved in this browser only.</footer>
+</main>
+
+<script>
+var SECTIONS=[
+{id:"overview",name:"Overview",c:"var(--ink)",title:"Exam pattern",sub:"Three sections, 40 minutes each",
+lead:"CAT is a computer-based test with MCQs and TITA (type in the answer) questions. CAT 2026 kept the 68-question, 24/22/22 frame of CAT 2025, so the 2027 pattern is expected to match. IIMs publish no official syllabus, and the CAT 2027 notification is still to come.",
+groups:[
+{h:"Sections and marks",s:"68 questions, 204 marks, 120 minutes",b:"Each section is timed separately, so you cannot carry spare minutes from one to the next.",table:[["Section","Questions","Marks","Minutes"],["VARC","24","72","40"],["DILR","22","66","40"],["Quant (QA)","22","66","40"],["Total","68","204","120"]]},
+{h:"Marking scheme",s:"+3 for right, −1 for wrong, 0 for TITA misses",b:"",items:["Correct answer: +3","Wrong MCQ: −1","TITA wrong answer: no penalty","Unattempted: 0"]},
+{h:"Important dates",s:"Projected from past years, not announced",b:"The conducting IIM for 2027 is not confirmed yet.",table:[["Event","Expected timeline"],["Notification","Late July 2027 (one source says 28 July)"],["Registration opens","August 2027"],["Exam day","Last Sunday of November, likely 28 November 2027"],["Result","4th week of December 2027"]]}
+]},
+{id:"varc",name:"VARC",c:"var(--varc)",title:"Verbal Ability and Reading Comprehension",sub:"24 questions · 72 marks · 40 minutes",
+lead:"VARC measures your English skills. It splits into 16 reading comprehension questions and 8 verbal ability questions.",
+groups:[
+{h:"Reading Comprehension",s:"16 questions: 4 passages with 4 questions each",b:"There is no fixed syllabus. Past papers show passages that keep coming from these areas.",items:["Philosophy","Psychology","History","Arts and Museum","Society","Culture","Biology","Science and Technology"],tip:"Read three articles a day across these genres to build speed and comprehension."},
+{h:"Verbal Ability",s:"8 questions; the split shifted in CAT 2026",b:"The syllabus lists four types, but in CAT 2026 the 8 questions were jumbles, fill-ins and summaries, with no Odd One Out in any slot. See the 2026 Trends tab.",items:["Para Summary","Para Jumbles","Para Completion (fill in the blank)","Odd One Out (out of the context)"]}
+]},
+{id:"lrdi",name:"LRDI",c:"var(--lrdi)",title:"Logical Reasoning and Data Interpretation",sub:"22 questions · 66 marks · 40 minutes",
+lead:"LRDI tests how well you analyse information and reason through it. Expect 5 sets in the exam.",
+groups:[
+{h:"Logical Reasoning",s:"2 to 3 of the 5 sets come from LR",b:"Skipping this part is a costly mistake, so give it real practice time.",items:["Puzzles","Arrangements","Selection","Games and Tournaments","Conditional LRs","Coin Picking","Binary Logic","Truth and Lie","Case-based LRs","2D and 3D LR","Mathematical Puzzle","Maxima-Minima"]},
+{h:"Data Interpretation",s:"1 to 2 sets per slot",b:"You read data in tables, charts and graphs and answer questions from it.",items:["Tables-based DI","Caselets","Quant-based DI","Graphs","Charts","Networks and Diagrams","Routes and Networks","Venn Diagram"]}
+]},
+{id:"quant",name:"Quant",c:"var(--quant)",title:"Quantitative Aptitude",sub:"22 questions · 66 marks · 40 minutes",
+lead:"Quant checks your mathematical aptitude across five areas, all at school-maths level but under time pressure.",
+groups:[
+{h:"Arithmetic",s:"Largest share of the paper",b:"",items:["Averages","Ratios and Proportions","Percentages","Mixtures and Alligations","Profit and Loss","Time, Speed and Distance","Time and Work","SI and CI"]},
+{h:"Algebra",s:"Second largest share",b:"",items:["Linear and Quadratic Equations","Inequalities","Logarithms","Surds and Indices","Functions and Graphs","Polynomials"]},
+{h:"Geometry",s:"3 to 4 questions per slot",b:"",items:["Lines and Angles","Triangles","Circles","Polygons","Quadrilaterals","Coordinate Geometry","Mensuration (2D and 3D)"]},
+{h:"Number System",s:"1 to 3 questions per slot",b:"",items:["Properties of Numbers","Divisibility","Factors","HCF and LCM","Remainders","Base System Conversions"]},
+{h:"Modern Maths",s:"Smallest share, but easy marks",b:"",items:["Permutations and Combinations","Probability","Set Theory","Series and Progressions (AP, GP)","Venn Diagrams"]}
+]},
+{id:'t26',name:'2026 Trends',c:'var(--varc)',title:'What CAT 2026 looked like',sub:'Three slots analysed, and what changed from 2025',lead:'Built from the three CAT 2026 slot papers, compared with published CAT 2025 analyses. The papers carry no difficulty ratings or percentile data, so those are not covered.',groups:[
+{h:'Key changes from CAT 2025',s:'Read this first',chg:true,list:['<b>Unchanged:</b> 68 questions, VARC 24, DILR 22, Quant 22, 40 minutes per section, three slots.','<b>Odd One Out disappeared:</b> 2025 had 2 per slot, and none appeared in any 2026 slot.','<b>Multi-blank fill-ins took over Verbal Ability:</b> 3, 3 and 4 sets (4 blanks each, an option table, keyed in as a 4-digit answer).','<b>Para jumbles rose</b> from 2 to 3 per slot, while para summary fell to 2, 2 and 1.','<b>VARC TITA rose</b> from about 4 to 6, 6 and 7 per slot.','<b>LRDI and Quant TITA held steady:</b> 11 and 8 in every slot.','<b>LRDI shape stayed:</b> two 5-question sets and three 4-question sets, but the content leaned on scheduling, network and optimisation puzzles. No Venn, circular arrangement, pie or radar set appeared.','<b>Quant leaned on Arithmetic and Algebra:</b> 49 of 66 questions. Modern Maths shrank to 3 questions, and no slot had trigonometry or a probability question.','<b>Number System and time-work-distance thinned</b> across the three slots: 6 to 4 and 8 to 6.','<b>RC kept its shape</b> (4 passages of 4 questions), but about 5 to 7 of the 16 questions per slot were EXCEPT, least likely, if-false or weaken types.']},
+{h:'Verbal Ability: 2025 vs 2026',s:'Questions per slot',b:'2025 figures come from coaching analyses of Slot 1, where fill-ins were listed as para completion.',table:[['Type','2025','Slot 1','Slot 2','Slot 3'],['Para summary','2','2','2','1'],['Para jumble','2','3','3','3'],['Fill-in (multi-blank)','2','3','3','4'],['Odd One Out','2','0','0','0'],['VARC TITA total','about 4','6','6','7']]},
+{h:'Quant by area, 2026',s:'Questions in slot 1 / 2 / 3',b:'The same families came back in every slot: mixtures, interest, profit and loss, time-work or speed, logs, exponents, roots and inequalities.',bars:[['Arithmetic',[8,8,8]],['Algebra',[7,8,10]],['Geometry and mensuration',[4,3,3]],['Number System',[1,2,1]],['Modern Maths (P&C, Venn)',[2,1,0]]]},
+{h:'LRDI sets in 2026',s:'11 TITA and 11 MCQ in every slot',table:[['Slot','Sets (questions)'],['1','Distribution network cost (5), pebbles game (4), consultant hours table (5), milk delivery logic (4), marks statistics DI (4)'],['2','Airline legs and passengers (5), dial phone clicks (4), revenue and cost bar graphs (4), cohort tournament (4), proposal review points (5)'],['3','Pollster ranges (5), painting review rounds (4), TA evaluation schedule (4), dredgers and ship (5), photographs table (4)']]},
+{h:'What this means for 2027',s:'My reading of the trend, not official',list:['Practise 4-blank vocabulary sets with confusable words, and para jumbles before summaries.','Drill Arithmetic and Algebra first, since they were about three-quarters of Quant.','Practise scheduling, network and table-constraint puzzles, and typing in answers.','Keep P&C and Venn on the list, but spend little time on probability.']}
+]},
+{id:"trends",name:"2025 Trends",c:"var(--quant)",title:"What CAT 2025 looked like",sub:"Slot-wise analysis across three slots",
+lead:"Compare this with the 2026 tab to see what moved. Use both to decide where to spend your hours.",
+groups:[
+{h:"Difficulty by slot",s:"Slot 1 · Slot 2 · Slot 3",b:"",table:[["Section","Slot 1","Slot 2","Slot 3"],["VARC","Moderate to difficult","Moderate","Easy to moderate"],["DILR","Difficult","Moderate","Moderate"],["Quant","Moderate","Moderate","Difficult"]]},
+{h:"Quant topics per slot",s:"Questions asked in Slot 1 / 2 / 3",b:"Inequalities and linear equations, ratios and averages, and geometry carried the most weight.",bars:[["Inequalities and linear eq.",[4,4,2]],["Averages, Ratios, Proportion",[3,3,3]],["Time, Work and Distance",[2,2,4]],["Geometry / Venn",[3,3,4]],["Profit, Loss and Interest",[3,2,1]],["Quadratic equations",[2,2,1]],["Progressions and Series",[2,2,1]],["Number System",[1,2,3]]]},
+{h:"Score versus percentile",s:"Scaled scores for CAT 2025",b:"",table:[["Percentile","VARC","LRDI","Quant","Total"],["99.9","53.01","41.47","39.02","112.48"],["99","42.77","29.71","27.08","85.85"],["95","32.52","21.53","18.96","65.49"],["90","26.18","17.26","14.65","53.81"],["85","22.12","13.88","12.58","46.33"],["80","19.21","11.63","10.36","40.87"],["70","14.31","8.25","7.44","31.37"]]}
+]}
+];
+var store={};
+try{store=JSON.parse(localStorage.getItem("cat27")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("cat27",JSON.stringify(store))}catch(e){}}
+function key(s,g,i){return s.id+"|"+g.h+"|"+i}
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+var cur="overview",query="";
+function counts(s){var t=0,d=0;s.groups.forEach(function(g){(g.items||[]).forEach(function(it){if(s.id==="overview")return;t++;if(store[key(s,g,it)])d++})});return[d,t]}
+function updateProgress(){var D=0,T=0;SECTIONS.forEach(function(s){var c=counts(s);D+=c[0];T+=c[1]});
+document.getElementById("allbar").style.width=(T?D/T*100:0)+"%";
+document.getElementById("alltxt").textContent=D+" of "+T+" topics ticked";}
+function renderTabs(){var el=document.getElementById("tabs");el.innerHTML="";
+SECTIONS.forEach(function(s){var b=document.createElement("button");b.setAttribute("role","tab");b.setAttribute("aria-selected",s.id===cur);
+var c=counts(s);b.textContent=s.name+(c[1]?" "+c[0]+"/"+c[1]:"");b.onclick=function(){cur=s.id;render()};el.appendChild(b)})}
+function chgHtml(L){var C={same:['＝','Same'],gone:['✕','Gone'],up:['▲','Up'],down:['▼','Down'],shift:['↻','Shift']},n={},cards='';
+L.forEach(function(t){var m=t.match(/^<b>(.*?)<\/b>\s*(.*)$/)||[0,t,''],ti=m[1].replace(/:$/,''),b=m[2].charAt(0).toUpperCase()+m[2].slice(1),
+k=/disappear/i.test(ti)?'gone':/thinned/i.test(ti)?'down':/rose|took over/i.test(ti)?'up':/Unchanged|steady|stayed|kept/i.test(ti)?'same':'shift';
+n[k]=(n[k]||0)+1;cards+='<div class="cc t-'+k+'"><span class="tg">'+C[k][0]+' '+C[k][1]+'</span><h4>'+ti+'</h4><p>'+b+'</p></div>'});
+return '<div class="lg">'+Object.keys(n).map(function(k){return'<span class="tg t-'+k+'">'+C[k][0]+' '+C[k][1]+' · '+n[k]+'</span>'}).join('')+'</div><div class="cg">'+cards+'</div>'}
+function tableHtml(s,g){var h='<div class="tablewrap"><table class="tr"><thead><tr><th>Topic</th><th>Basics cleared</th><th>Practised</th><th>Advanced</th><th>Ready</th></tr></thead><tbody>';
+g.items.forEach(function(it){var k=key(s,g,it),dim=query&&it.toLowerCase().indexOf(query)<0;
+function cell(kk){var on=!!store[kk];return '<td><span class="chk'+(on?' on':'')+'" tabindex="0" role="checkbox" aria-checked="'+on+'" aria-label="'+esc(it)+'" data-k="'+esc(kk)+'"></span></td>'}
+h+='<tr class="'+(dim?'dim':'')+'"><td>'+it+'</td>'+cell('b|'+k)+cell(k)+cell('a|'+k)+cell('r|'+k)+'</tr>'});
+return h+'</tbody></table></div>'}
+function render(){
+var s=SECTIONS.filter(function(x){return x.id===cur})[0],p=document.getElementById("panel");
+var h='<div class="sec" style="--c:'+s.c+'"><h2>'+s.title+'</h2><div class="sub">'+s.sub+'</div><p class="lead">'+s.lead+'</p>';
+s.groups.forEach(function(g,gi){
+var n=(g.items||[]).length,dn=(g.items||[]).filter(function(it){return store[key(s,g,it)]}).length,bn=(g.items||[]).filter(function(it){return store['b|'+key(s,g,it)]}).length,an=(g.items||[]).filter(function(it){return store['a|'+key(s,g,it)]}).length,rn=(g.items||[]).filter(function(it){return store['r|'+key(s,g,it)]}).length,tr=(s.id==='lrdi'||s.id==='quant');
+var match=query&&(g.h+g.s+g.b+(g.items||[]).join(" ")).toLowerCase().indexOf(query)>-1;
+h+='<details class="card" style="--c:'+(s.id==="overview"?"var(--ink)":s.c)+'"'+((gi===0||match)?' open':'')+'><summary><div><h3>'+g.h+'</h3><div class="hint">'+g.s+'</div></div>'+(n&&s.id!=="overview"?'<span class="badge">'+(tr?'Basics '+bn+'/'+n+' · Practised '+dn+'/'+n+' · Advanced '+an+'/'+n+' · Ready '+rn+'/'+n:dn+'/'+n)+'</span>':'')+'</summary><div class="body">';
+if(g.b)h+='<p>'+g.b+'</p>';
+if(g.chg)h+=chgHtml(g.list);
+if(g.list&&!g.chg)h+='<ul class="bl">'+g.list.map(function(t){return'<li>'+t+'</li>'}).join('')+'</ul>';
+if(g.items&&tr)h+=tableHtml(s,g);
+if(g.items&&!tr){h+='<ul class="chips">';g.items.forEach(function(it){
+var done=store[key(s,g,it)],dim=query&&it.toLowerCase().indexOf(query)<0;
+h+='<li><span class="chip'+(done?' done':'')+(dim?' dim':'')+'" tabindex="0" role="checkbox" aria-checked="'+!!done+'" data-k="'+esc(key(s,g,it))+'">'+it+'</span></li>'});h+='</ul>'}
+if(tr&&n&&rn===n)h+='<div class="tip"><b>You’re ready:</b> you’ve marked every topic here as ready.</div>';
+if(g.tip)h+='<div class="tip"><b>Tip:</b> '+g.tip+'</div>';
+if(g.table){h+='<div class="tablewrap"><table><thead><tr>'+g.table[0].map(function(c){return'<th>'+c+'</th>'}).join("")+'</tr></thead><tbody>'+g.table.slice(1).map(function(r){return'<tr>'+r.map(function(c){return'<td>'+c+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
+if(g.bars){g.bars.forEach(function(b){h+='<div class="bar"><em>'+b[0]+'</em><i style="width:'+(b[1].reduce(function(a,c){return a+c},0)*14)+'px"></i><span>'+b[1].join(" / ")+'</span></div>'})}
+h+='</div></details>'});
+h+='</div>';p.innerHTML=h;
+p.querySelectorAll(".chip,.chk").forEach(function(c){
+function tg(){var k=c.getAttribute("data-k");if(store[k])delete store[k];else store[k]=1;save();var y=window.scrollY;render();window.scrollTo(0,y)}
+c.onclick=tg;c.onkeydown=function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();tg()}}});
+renderTabs();updateProgress();}
+document.getElementById("q").oninput=function(e){query=e.target.value.trim().toLowerCase();
+if(query){var f=SECTIONS.filter(function(s){return JSON.stringify(s.groups).toLowerCase().indexOf(query)>-1});if(f.length&&f.map(function(x){return x.id}).indexOf(cur)<0)cur=f[0].id}render()};
+var d=Math.ceil((new Date(2027,10,28)-new Date())/864e5);
+document.getElementById("days").textContent=d>0?d:"0";
+render();
+</script>
+</body>
+</html>
